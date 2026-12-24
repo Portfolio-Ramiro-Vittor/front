@@ -10,7 +10,7 @@ export const experience: ExperienceEntry[] = [
     points: [
       'Diseño y mantengo automatizaciones end-to-end y pipelines ETL/ELT con Python, Apache Airflow y n8n para integrar fuentes y reducir tareas manuales.',
       'Implementé asistentes de IA generativa basados en RAG para consultar información financiera y dar soporte a necesidades de negocio.',
-      'Desarrollo agentes de monitoreo y calidad de datos, y generación de informes.',
+      'Desarrollo de agentes inteligentes con Python, Strands Agents y Amazon Bedrock, incorporando Tool Calling, memoria conversacional, arquitecturas multiagente y servicios de AWS como Bedrock AgentCore.',
       'Analizo procesos e información financiera, fiscal y comercial de múltiples clientes, asegurando calidad, consistencia y trazabilidad.',
       'Soluciones de Business Intelligence para municipalidades: ingresos, egresos y ejecución financiera en tableros e indicadores con Power BI y Excel.',
     ],
