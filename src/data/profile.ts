@@ -41,6 +41,7 @@ export const cvDownloads: CvDownload[] = [
 export const navItems: NavItem[] = [
   { id: 'hero', label: 'Inicio' },
   { id: 'experience', label: 'Experiencia' },
+  { id: 'projects', label: 'Proyectos' },
   { id: 'skills', label: 'Habilidades' },
   { id: 'about', label: 'Sobre mí' },
   { id: 'contact', label: 'Contacto' },

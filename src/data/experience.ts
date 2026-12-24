@@ -24,8 +24,8 @@ export const experience: ExperienceEntry[] = [
     ongoing: false,
     points: [
       'Aplicación web para gestión y diseño de muebles a medida, orientada a carpinteros independientes y pequeños talleres.',
-      'Gestiona proyectos, configuración parametrizada de muebles, cálculo de despieces y materiales, optimización de cortes y presupuestos.',
-      'Incluye asistencia de diseño con modelado 2D y 3D, y comparación de precios de insumos.',
+      'Permite gestionar proyectos, configurar muebles mediante parámetros, calcular despieces y materiales, y optimizar cortes.',
+      'Incluye asistencia de diseño con modelado 2D y 3D.',
     ],
     focus: ['Desarrollo web', 'Modelado 2D/3D', 'Producto'],
   },

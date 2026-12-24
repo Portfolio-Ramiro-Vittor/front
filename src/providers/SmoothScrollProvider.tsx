@@ -10,7 +10,7 @@ import Lenis from 'lenis'
 import { gsap, registerGsap, ScrollTrigger } from '@/lib/gsap'
 import { scrollState } from '@/lib/scrollState'
 import { notifyScroll } from '@/lib/scrollStore'
-import { sceneFromProgress } from '@/lib/scenes'
+import { measureSceneStarts, sceneFromProgress } from '@/lib/scenes'
 
 type ScrollTarget = string | number | HTMLElement
 
@@ -51,17 +51,24 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       gsap.ticker.lagSmoothing(0)
     }
 
+    let sceneStarts: ReturnType<typeof measureSceneStarts> = []
+    const updateProgress = ({ progress }: ScrollTrigger) => {
+      scrollState.progress = progress
+      const { id, local } = sceneFromProgress(progress, sceneStarts)
+      scrollState.scene = id
+      scrollState.sceneProgress = local
+      notifyScroll()
+    }
+
     const trigger = story
       ? ScrollTrigger.create({
           trigger: story,
           start: 'top top',
           end: 'bottom bottom',
-          onUpdate: (self) => {
-            scrollState.progress = self.progress
-            const { id, local } = sceneFromProgress(self.progress)
-            scrollState.scene = id
-            scrollState.sceneProgress = local
-            notifyScroll()
+          onUpdate: updateProgress,
+          onRefresh: (self) => {
+            sceneStarts = measureSceneStarts(story, self.end - self.start)
+            updateProgress(self)
           },
           onToggle: (self) => {
             scrollState.visible = self.isActive
@@ -74,9 +81,12 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     const raf = requestAnimationFrame(() => ScrollTrigger.refresh())
     const onResize = () => ScrollTrigger.refresh()
     window.addEventListener('resize', onResize)
+    const observer = new ResizeObserver(onResize)
+    if (story) observer.observe(story)
 
     return () => {
       cancelAnimationFrame(raf)
+      observer.disconnect()
       window.removeEventListener('resize', onResize)
       if (tickerFn) gsap.ticker.remove(tickerFn)
       trigger?.kill()

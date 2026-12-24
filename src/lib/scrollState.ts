@@ -1,6 +1,6 @@
 import { prefersReducedMotionNow } from './utils'
 
-export type SceneId = 'hero' | 'experience' | 'skills' | 'about' | 'contact'
+export type SceneId = 'hero' | 'experience' | 'projects' | 'skills' | 'about' | 'contact'
 
 export interface SceneState {
   /** Global story progress, 0 at the first pixel of the hero, 1 at the end. */

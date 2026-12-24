@@ -5,9 +5,10 @@ interface SectionProps {
   id: string
   children: ReactNode
   className?: string
+  wide?: boolean
 }
 
-export function Section({ id, children, className }: SectionProps) {
+export function Section({ id, children, className, wide = false }: SectionProps) {
   return (
     <section
       id={id}
@@ -18,7 +19,7 @@ export function Section({ id, children, className }: SectionProps) {
       )}
     >
       <div className="shell">
-        <div className="w-full lg:max-w-3xl">{children}</div>
+        <div className={cn('w-full', !wide && 'lg:max-w-3xl')}>{children}</div>
       </div>
     </section>
   )
