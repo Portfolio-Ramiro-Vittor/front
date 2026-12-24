@@ -15,6 +15,12 @@ export const about = {
 
 export const education: EducationEntry[] = [
   {
+    id: 'utn-analista',
+    title: 'Analista en Sistemas',
+    institution: 'Universidad Tecnológica Nacional — FRC',
+    period: 'Recibido',
+  },
+  {
     id: 'utn',
     title: 'Ingeniería en Sistemas de Información',
     institution: 'Universidad Tecnológica Nacional — FRC',
