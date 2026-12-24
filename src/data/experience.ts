@@ -20,8 +20,8 @@ export const experience: ExperienceEntry[] = [
     id: 'tesis',
     role: 'Tesis — Analista de Sistemas',
     company: 'UTN FRC',
-    period: 'Agosto 2026 — Presente',
-    ongoing: true,
+    period: 'Agosto 2026 — Diciembre 2026',
+    ongoing: false,
     points: [
       'Aplicación web para gestión y diseño de muebles a medida, orientada a carpinteros independientes y pequeños talleres.',
       'Gestiona proyectos, configuración parametrizada de muebles, cálculo de despieces y materiales, optimización de cortes y presupuestos.',
