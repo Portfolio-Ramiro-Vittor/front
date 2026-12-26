@@ -66,10 +66,10 @@ export function ProjectShowcase({ project }: { project: Project }) {
                   </h3>
                   <p className="mt-4 max-w-sm leading-relaxed text-ink-soft">{stage.description}</p>
                   <a
-                    href={project.href}
+                    href={stage.source?.href ?? project.href}
                     className="link-underline mt-5 py-1 text-sm font-medium text-accent-ink"
                   >
-                    Visitar {project.name}
+                    {stage.source?.label ?? project.linkLabel ?? `Visitar ${project.name}`}
                   </a>
                 </div>
 

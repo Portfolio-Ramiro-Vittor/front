@@ -1,6 +1,7 @@
 interface ProjectStage {
   label: string
   description: string
+  source?: { href: string; label: string }
   preview: {
     src: string
     alt: string
@@ -14,6 +15,7 @@ export interface Project {
   name: string
   category: string
   href: string
+  linkLabel?: string
   workflow: [ProjectStage, ...ProjectStage[]]
 }
 
@@ -77,6 +79,78 @@ export const projects: Project[] = [
           alt: 'Ventana de descarga del informe técnico con opciones de PDF, Word y plan de corte optimizado.',
           width: 520,
           height: 309,
+        },
+      },
+    ],
+  },
+  {
+    id: 'biblioteca-en-red',
+    name: 'Biblioteca en Red',
+    category: 'Trabajo integrador grupal · UTN FRC',
+    href: 'https://github.com/TPI-DAO',
+    linkLabel: 'Ver repositorios en GitHub',
+    workflow: [
+      {
+        label: 'Presentación',
+        description:
+          'Sistema de préstamos entre sedes de una biblioteca, desarrollado en equipo para Diseño de Aplicaciones. Los socios consultan el catálogo y solicitan préstamos o reservas; la administración gestiona ejemplares, traslados, devoluciones y reportes. El proyecto usa React, TypeScript, FastAPI y PostgreSQL.',
+        preview: {
+          src: '/biblioteca-portada.webp',
+          alt: 'Panel de Biblioteca en Red con accesos al catálogo, sedes, préstamos, remitos, devoluciones y reportes.',
+          width: 1440,
+          height: 900,
+        },
+      },
+      {
+        label: 'Catálogo y préstamos',
+        description:
+          'El catálogo muestra cuántos ejemplares hay disponibles en cada sede, descontando las reservas activas. Un préstamo local se activa al solicitarlo; si el ejemplar debe viajar a otra sede, se reserva hasta que llegue.',
+        preview: {
+          src: '/biblioteca-catalogo.webp',
+          alt: 'Ficha de Clean Code con información bibliográfica, disponibilidad por sede y acciones de préstamo y reserva.',
+          width: 1154,
+          height: 448,
+        },
+      },
+      {
+        label: 'Remitos: patrón State',
+        description:
+          'Cada estado del remito define qué acciones admite. Un remito empaquetado puede despacharse o cancelarse; uno despachado puede recibirse o registrar una incidencia. El servidor rechaza las transiciones inválidas y guarda las válidas en el historial.',
+        source: {
+          href: 'https://github.com/TPI-DAO/back/blob/main/app/patterns/remito_state.py',
+          label: 'Ver implementación de State',
+        },
+        preview: {
+          src: '/biblioteca-state.webp',
+          alt: 'Historial de un remito de demostración con las transiciones de empaquetado a despachado y luego a recibido.',
+          width: 672,
+          height: 455,
+        },
+      },
+      {
+        label: 'Multas: patrón Strategy',
+        description:
+          'El cálculo por atraso puede usar una tarifa diaria fija o una escalonada que duplica el importe por día después de la primera semana. La regla se elige por configuración y se usa tanto en las devoluciones como en los reportes de multas, sin cambiar esos servicios.',
+        source: {
+          href: 'https://github.com/TPI-DAO/back/blob/main/app/patterns/multa_strategy.py',
+          label: 'Ver implementación de Strategy',
+        },
+        preview: {
+          src: '/biblioteca-strategy.webp',
+          alt: 'Reporte de demostración con multas proyectadas por socio, días de atraso y montos.',
+          width: 1120,
+          height: 640,
+        },
+      },
+      {
+        label: 'Reportes',
+        description:
+          'El panel permite consultar préstamos activos y ejemplares en tránsito, revisar vencimientos y multas, comparar la demanda de libros y conocer la disponibilidad por sede.',
+        preview: {
+          src: '/biblioteca-reportes.webp',
+          alt: 'Reporte de títulos más solicitados entre sedes con filtros por fecha, gráfico de barras y tabla.',
+          width: 1154,
+          height: 738,
         },
       },
     ],
