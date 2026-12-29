@@ -47,7 +47,7 @@ export function Projects() {
         </MaskReveal>
       </h2>
 
-      <div className="mt-8 flex max-w-xl flex-col gap-2">
+      <div className="mt-8 flex max-w-[calc(44rem+6px)] flex-col gap-2">
         <div
           role="tablist"
           aria-label="Elegir un proyecto"
@@ -68,15 +68,15 @@ export function Projects() {
               tabIndex={active === index ? 0 : -1}
               onClick={() => selectProject(index)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
-              className="flex w-56 max-w-full shrink-0 snap-start items-start gap-3 border border-line bg-panel/70 px-4 py-3 text-left hover:border-accent aria-selected:border-accent aria-selected:bg-accent-soft/40"
+              className="flex w-[calc(14rem+2px)] max-w-full shrink-0 snap-start items-start gap-3 border border-line bg-panel/70 px-4 py-[calc(0.75rem+1px)] text-left hover:border-accent aria-selected:border-accent aria-selected:bg-accent-soft/40"
             >
               <span
                 aria-hidden="true"
                 className={active === index ? 'node-dot mt-2 shrink-0' : 'mt-2 size-2 shrink-0 rounded-full border border-muted'}
               />
               <span>
-                <span className="block font-display text-sm font-semibold">{project.name}</span>
-                <span className="mt-0.5 block text-xs text-muted">{project.category}</span>
+                  <span className="block font-display text-base/5 font-semibold">{project.name}</span>
+                  <span className="mt-0.5 block text-sm/4 text-muted">{project.category}</span>
               </span>
             </button>
           ))}

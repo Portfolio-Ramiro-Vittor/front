@@ -32,9 +32,11 @@ export function ProjectShowcase({ project }: { project: Project }) {
           {active + 1} de {stageCount}: {project.workflow[active].label}
         </p>
         <div id={stageId} className="grid md:mx-14 lg:mx-[4.5rem]">
-          {project.workflow.map((stage, index) => {
-            const selected = index === active
-            const isIntroduction = index === 0
+              {project.workflow.map((stage, index) => {
+              const selected = index === active
+              const isIntroduction = index === 0
+              const linkHref = stage.source?.href ?? project.href
+              const linkLabel = stage.source?.label ?? project.linkLabel ?? `Visitar ${project.name}`
             const image = (
               <img
                 src={stage.preview.src}
@@ -65,18 +67,20 @@ export function ProjectShowcase({ project }: { project: Project }) {
                     {isIntroduction ? project.name : stage.label}
                   </h3>
                   <p className="mt-4 max-w-sm leading-relaxed text-ink-soft">{stage.description}</p>
-                  <a
-                    href={stage.source?.href ?? project.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="link-underline mt-5 py-1 text-sm font-medium text-accent-ink"
-                  >
-                    {stage.source?.label ?? project.linkLabel ?? `Visitar ${project.name}`}
-                  </a>
+                  {linkHref && (
+                    <a
+                      href={linkHref}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="link-underline mt-5 py-1 text-sm font-medium text-accent-ink"
+                    >
+                      {linkLabel}
+                    </a>
+                  )}
                 </div>
 
                 <div className="relative aspect-[8/5] w-full min-w-0 self-end md:max-h-[min(56vh,30rem)] md:self-center">
-                  {isIntroduction ? (
+                  {isIntroduction && linkHref ? (
                     <div className="absolute inset-0 flex items-center justify-center">{image}</div>
                   ) : (
                     <a
