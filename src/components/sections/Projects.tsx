@@ -38,18 +38,18 @@ export function Projects() {
   }
 
   return (
-    <Section id="projects" wide>
+    <Section id="projects" className="[&>.shell]:@container" wide>
       <h2 className="font-display text-[clamp(1.9rem,5vw,3.4rem)] font-semibold leading-[1.02] tracking-[-0.02em]">
         <MaskReveal>
           <CoreText text="Proyectos" />
         </MaskReveal>
       </h2>
 
-      <div className="mt-8 space-y-3">
+      <div className="mt-8 w-fit max-w-full space-y-3">
         <div
           role="tablist"
           aria-label="Elegir un proyecto"
-          className="grid grid-cols-2 gap-3 md:grid-cols-4"
+          className="grid grid-cols-1 gap-3 @min-[calc(28.75rem+4px)]:grid-cols-2 @min-[calc(58.25rem+8px)]:grid-cols-4"
         >
           {projects.map((project, index) => (
             <button
@@ -65,7 +65,7 @@ export function Projects() {
               tabIndex={active === index ? 0 : -1}
               onClick={() => selectProject(index)}
               onKeyDown={(event) => onTabKeyDown(event, index)}
-              className="flex min-w-0 items-start gap-2 border border-line bg-panel/70 px-3 py-3 text-left hover:border-accent aria-selected:border-accent aria-selected:bg-accent-soft/40 sm:gap-3 sm:px-4"
+              className="flex w-[calc(14rem+2px)] max-w-full items-start gap-3 border border-line bg-panel/70 px-4 py-[calc(0.75rem+1px)] text-left hover:border-accent aria-selected:border-accent aria-selected:bg-accent-soft/40"
             >
               <span
                 aria-hidden="true"
